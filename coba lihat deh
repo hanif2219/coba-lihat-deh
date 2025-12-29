@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mau Jadi Pacarku? 💖</title>
+  <style>
+    :root {
+      --primary: #ff4d6d;
+      --secondary: #ffb3c1;
+      --bg: #fff0f3;
+      --text: #590d22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffeef2, #fff5f8);
+      font-family: 'Segoe UI', 'Nunito', system-ui, sans-serif;
+      overflow: hidden;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(255, 77, 109, 0.25);
+      text-align: center;
+      width: 94%;
+      max-width: 500px;
+      border: 2px solid var(--secondary);
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin: 0 0 1.2rem;
+      line-height: 1.4;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .letter {
+      font-size: 1.1rem;
+      margin: 0 0 1.8rem;
+      text-align: center;
+      padding: 0 10px;
+      font-weight: 600;
+      color: #7a1a3a;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #ffb3c140, #ff758f30);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      color: #c2185b;
+    }
+
+    .btn-group {
+      position: relative;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      outline: none;
+      min-width: 120px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #yesBtn {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.4);
+      z-index: 5;
+      position: relative;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+      background: #ff6b8a;
+    }
+
+    #noBtn {
+      background: #f0f0f0;
+      color: #555;
+      border: 1px solid #ddd;
+      position: absolute;
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .success {
+      animation: fadeIn 0.6s ease;
+    }
+
+    .success h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin: 0 0 0.8rem;
+    }
+
+    .success p {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin: 0.5rem 0 1.5rem;
+      font-weight: 600;
+    }
+
+    .sparkles {
+      font-size: 2.4rem;
+      margin: 0.5rem 0;
+      animation: sparkle 2s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { 
+        opacity: 0; 
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+
+    .heart {
+      display: inline-block;
+      animation: heartBeat 1.2s infinite;
+      margin: 0 4px;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      margin-top: 1rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .love-note {
+      font-style: italic;
+      color: #8a2545;
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Step 1 -->
+    <div id="step1" class="step active">
+      <div class="step-indicator">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <h1>Mau jadi pacarku? <span class="heart">💖</span></h1>
+      <p class="love-note">Izinkan aku ceritakan satu momen yang mengubah semuanya...</p>
+      <div class="btn-group">
+        <button id="next1Btn">Ceritakan... 💌</button>
+        <button id="noBtn1">Tidak, terima kasih.</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="step">
+      <div class="step-indicator">
+        <div class="dot"></div>
+        <div class="dot active"></div>
+        <div class="dot"></div>
+      </div>
+      <h1>Pandangan pertama... ❤️</h1>
+      <div class="letter">
+        Saat itu kamu <span class="highlight">duduk</span> di tribun kecil,<br>
+        menonton pertandingan bola tangan—<br>
+        mengenakan <span class="highlight">jersey basket</span> yang longgar,<br>
+        lutut ditekuk, tangan memegang dagu,<br>
+        dan senyummu mekar pelan saat timmu mencetak gol.
+      </div>
+      <div class="btn-group">
+        <button id="next2Btn">Lanjutkan... ✨</button>
+        <button id="noBtn2">Tidak, terima kasih.</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="step">
+      <div class="step-indicator">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot active"></div>
+      </div>
+      <h1>Jadi... apa jawabanmu? 🌹</h1>
+      <p class="love-note">Sejak detik itu, hatiku tak pernah berhenti memanggilmu.<br>
+      Sekarang, giliranmu memilih.</p>
+      <div class="btn-group">
+        <button id="yesBtn">Ya—aku mau! 💕</button>
+        <button id="noBtn3">Tidak, terima kasih.</button>
+      </div>
+      <p style="font-size:0.85rem; margin-top:1rem; color:#888;">
+        (Tombol "Tidak" suka bermain petak umpet... coba sentuh saja 😉)
+      </p>
+    </div>
+
+    <!-- Success -->
+    <div id="successSection" class="hidden">
+      <div class="success">
+        <h2>YEEEEEES! 🎉💖💫</h2>
+        <p class="sparkles">✨ Hatiku masih berdebar seperti hari itu di tribun! ✨</p>
+        <p>Terima kasih...<br>Mulai sekarang, setiap pertandingan akan kusaksikan di sampingmu.</p>
+        <div class="signature">Dengan cinta sejati,<br>Orang yang jatuh cinta pada senyummu yang tenang di tribun</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Semua kode 100% lokal — tidak ada CDN, tidak ada ketergantungan luar
+
+    // Fungsi Konfeti Lokal (tanpa CDN)
+    function launchConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.style.position = 'fixed';
+      canvas.style.top = '0';
+      canvas.style.left = '0';
+      canvas.style.pointerEvents = 'none';
+      canvas.style.zIndex = '9999';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#ff4d6d', '#ff758f', '#ffb3c1', '#ffffff', '#ffd1dc'];
+      const particleCount = 220;
+
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          this.size = Math.random() * 5 + 2;
+          this.speedX = (Math.random() - 0.5) * 8;
+          this.speedY = Math.random() * -10 - 2;
+          this.gravity = 0.1;
+          this.decay = Math.random() * 0.02 + 0.01;
+          this.alpha = 1;
+        }
+
+        update() {
+          this.speedY += this.gravity;
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.alpha -= this.decay;
+          this.size *= 0.98;
+        }
+
+        draw() {
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function createParticles() {
+        const centerX = canvas.width / 2;
+        for (let i = 0; i < particleCount; i++) {
+          const angle = (Math.PI / 180) * (Math.random() * 100 - 50);
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          const x = centerX + Math.cos(angle) * 80;
+          const y = canvas.height * 0.8;
+          particles.push(new Particle(x, y, color));
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].alpha <= 0 || particles[i].size <= 0.1) {
+            particles.splice(i, 1);
+            i--;
+          }
+        }
+        if (particles.length > 0) requestAnimationFrame(animate);
+        else canvas.remove();
+      }
+
+      createParticles();
+      animate();
+    }
+
+    // Ambil elemen
+    const noBtn1 = document.getElementById('noBtn1');
+    const noBtn2 = document.getElementById('noBtn2');
+    const noBtn3 = document.getElementById('noBtn3');
+    const noButtons = [noBtn1, noBtn2, noBtn3];
+
+    const next1Btn = document.getElementById('next1Btn');
+    const next2Btn = document.getElementById('next2Btn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+    const steps = [step1, step2, step3];
+    const successSection = document.getElementById('successSection');
+
+    // ✅ Fungsi utama: tombol "Tidak" bergerak-gerak aktif
+    function escapeNoButton(btn) {
+      const padding = 25;
+      const rect = btn.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      const maxX = window.innerWidth - w - padding;
+      const maxY = window.innerHeight - h - padding;
+
+      let x, y;
+      const strategy = Math.floor(Math.random() * 5);
+
+      if (strategy === 0) {
+        x = Math.floor(Math.random() * maxX);
+        y = Math.floor(Math.random() * maxY);
+      } 
+      else if (strategy === 1) {
+        const t = Date.now() * 0.004;
+        x = (Math.sin(t) > 0 ? 100 : maxX - 100);
+        y = Math.cos(t * 1.2) * 120 + window.innerHeight / 2 - h/2;
+      }
+      else if (strategy === 2) {
+        const t = Date.now() * 0.003;
+        x = Math.sin(t * 1.5) * 150 + window.innerWidth / 2 - w/2;
+        y = Math.abs(Math.sin(t)) * 250 + 120 - h/2;
+      }
+      else if (strategy === 3) {
+        const radius = 130;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        const angle = (Date.now() * 0.0025) % (Math.PI * 2);
+        x = centerX + Math.cos(angle) * radius - w/2;
+        y = centerY + Math.sin(angle) * radius - h/2;
+      }
+      else {
+        const corners = [[padding, padding], [maxX, padding], [padding, maxY], [maxX, maxY]];
+        const corner = corners[Math.floor(Math.random() * 4)];
+        x = corner[0];
+        y = corner[1];
+      }
+
+      x = Math.max(padding, Math.min(maxX, x));
+      y = Math.max(padding, Math.min(maxY, y));
+
+      btn.style.position = 'fixed';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+      btn.style.zIndex = '99';
+      btn.style.transform = `rotate(${(Math.random() - 0.5) * 40}deg) scale(${0.9 + Math.random() * 0.3})`;
+      
+      setTimeout(() => {
+        if (btn.style.position === 'fixed') {
+          btn.style.transform = 'rotate(0deg) scale(1)';
+        }
+      }, 250);
+    }
+
+    // Pasang event ke semua tombol "Tidak"
+    noButtons.forEach(btn => {
+      btn.addEventListener('mouseover', () => escapeNoButton(btn));
+      btn.addEventListener('touchstart', e => {
+        e.preventDefault();
+        for (let i = 0; i < 8; i++) setTimeout(() => escapeNoButton(btn), i * 90);
+      });
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        for (let i = 0; i < 15; i++) setTimeout(() => escapeNoButton(btn), i * 60);
+        btn.style.animation = 'shake-jump 0.9s ease';
+      });
+      setTimeout(() => escapeNoButton(btn), Math.random() * 600);
+    });
+
+    // Navigasi
+    function showStep(index) {
+      steps.forEach((s, i) => s.classList.toggle('active', i === index));
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    next1Btn.addEventListener('click', () => showStep(1));
+    next2Btn.addEventListener('click', () => showStep(2));
+
+    yesBtn.addEventListener('click', () => {
+      steps.forEach(s => s.classList.add('hidden'));
+      successSection.classList.remove('hidden');
+      launchConfetti();
+
+      // Hati terbang
+      setTimeout(() => {
+        const hearts = ['💖', '💘', '💗', '💓', '💕'];
+        for (let i = 0; i < 30; i++) {
+          setTimeout(() => {
+            const heart = document.createElement('div');
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            Object.assign(heart.style, {
+              position: 'fixed',
+              fontSize: (16 + Math.random() * 8) + 'px',
+              left: Math.random() * 100 + 'vw',
+              top: '100vh',
+              zIndex: '9997',
+              opacity: '0',
+              textShadow: '0 0 6px rgba(255,77,109,0.7)'
+            });
+            document.body.appendChild(heart);
+            
+            heart.animate([
+              { top: '100vh', opacity: 0 },
+              { top: '10vh', opacity: 1 },
+              { top: '-20vh', opacity: 0 }
+            ], {
+              duration: 4500 + Math.random() * 1500,
+              easing: 'cubic-bezier(0.1, 0.9, 0.4, 1)'
+            }).onfinish = () => heart.remove();
+          }, i * 80);
+        }
+      }, 100);
+    });
+
+    // Responsif
+    window.addEventListener('resize', () => {
+      noButtons.forEach(btn => {
+        if (btn.style.position === 'fixed') escapeNoButton(btn);
+      });
+    });
+
+    // ✅ Animasi CSS internal (tidak perlu file terpisah)
+    const styleEl = document.createElement('style');
+    styleEl.textContent = `
+      @keyframes shake-jump {
+        0% { transform: scale(1) rotate(0); }
+        15% { transform: scale(1.3) rotate(-12deg); }
+        30% { transform: scale(0.8) rotate(20deg); }
+        45% { transform: scale(1.25) rotate(-10deg); }
+        60% { transform: scale(0.9) rotate(15deg); }
+        75% { transform: scale(1.1) rotate(-8deg); }
+        90% { transform: scale(1.02) rotate(4deg); }
+        100% { transform: scale(1) rotate(0); }
+      }
+    `;
+    document.head.appendChild(styleEl);
+  </script>
+</body>
+</html>
+
